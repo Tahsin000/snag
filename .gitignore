@@ -1,0 +1,102 @@
+# =============================================================================
+#  Snag - repository ignore rules
+#
+#  This controls what lives in the GitHub repo. It is NOT what controls the
+#  Composer download: that is `.gitattributes` (export-ignore), which strips
+#  tests and CI config from the tarball users actually install. Both files
+#  matter, and they are deliberately different.
+#
+#  Rule of thumb: everything needed to RUN the package must stay tracked -
+#  src/, config/, routes/, database/, resources/ (views AND js). Anything
+#  regenerable, machine-local, or secret goes here.
+# =============================================================================
+
+# --- Secrets -----------------------------------------------------------------
+# Nothing here should ever exist in a library, but an accidental copy-paste of
+# a host app's file must not be publishable.
+.env
+.env.*
+!.env.example
+
+# Composer's credential store: Packagist API tokens, GitHub OAuth tokens,
+# private-repo HTTP basic auth. Committing this leaks push access.
+auth.json
+
+# Keys and certificates.
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.ppk
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# --- Composer ----------------------------------------------------------------
+/vendor/
+
+# Libraries do not commit their lock file: the resolved versions here are only
+# meaningful for local development, and pinning them would not affect anyone
+# installing the package. CI runs `composer update` against a version matrix,
+# so nothing depends on it being tracked.
+composer.lock
+
+# --- Tests and build artefacts -----------------------------------------------
+/.phpunit.cache/
+.phpunit.result.cache
+/build/
+/coverage/
+clover.xml
+coverage.xml
+junit.xml
+
+# Local phpunit overrides. `phpunit.xml.dist` is the tracked default and must
+# stay tracked - only a developer's personal override is ignored.
+phpunit.xml
+
+# --- Tool caches -------------------------------------------------------------
+.php-cs-fixer.cache
+.php_cs.cache
+.phpstan.cache
+.psalm-cache/
+.rector.cache
+/.pest/
+
+# --- Editors -----------------------------------------------------------------
+.idea/
+.vscode/
+.fleet/
+.zed/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# --- Operating system --------------------------------------------------------
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# --- Local scratch -----------------------------------------------------------
+*.local
+*.bak
+*.orig
+*.tmp
+/tmp/
+/scratch/
+
+# =============================================================================
+#  KEEP - do not let a future rule swallow these.
+#
+#  html2canvas is a vendored third-party build that the crop tool loads at
+#  runtime. It is minified and lives under resources/js/, so a well-meaning
+#  `*.min.js` or `/js/` rule would silently break the feature for every
+#  installer. It is intentionally part of the package.
+# =============================================================================
+!resources/js/
+!resources/js/html2canvas.min.js

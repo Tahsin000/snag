@@ -1,0 +1,18 @@
+* text=auto eol=lf
+
+/.github            export-ignore
+/tests              export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/.editorconfig      export-ignore
+/phpunit.xml.dist   export-ignore
+/CONTRIBUTING.md    export-ignore
+/brief.md           export-ignore
+/plan.md            export-ignore
+
+*.php   diff=php
+*.md    diff=markdown
+
+# Third-party build shipped as-is: no EOL normalisation, no diffs, and not
+# counted as this project's own code.
+/resources/js/html2canvas.min.js    -text -diff linguist-vendored

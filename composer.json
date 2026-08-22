@@ -1,0 +1,67 @@
+{
+    "name": "tahsin000/snag",
+    "description": "Let users point at what's broken. A portable Laravel Blade feedback widget with a drag-to-select screenshot tool that never asks for screen-sharing permission. No Vue, React, Livewire, Alpine, Tailwind, npm or Vite required.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "feedback",
+        "feedback-widget",
+        "bug-reporting",
+        "user-feedback",
+        "screenshot",
+        "annotation",
+        "blade"
+    ],
+    "homepage": "https://github.com/Tahsin000/snag",
+    "support": {
+        "issues": "https://github.com/Tahsin000/snag/issues",
+        "source": "https://github.com/Tahsin000/snag"
+    },
+    "authors": [
+        {
+            "name": "Tahsin",
+            "homepage": "https://github.com/Tahsin000"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/database": "^11.0|^12.0|^13.0",
+        "illuminate/filesystem": "^11.0|^12.0|^13.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/routing": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/validation": "^11.0|^12.0|^13.0",
+        "illuminate/view": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^10.5|^11.0|^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tahsin000\\Snag\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tahsin000\\Snag\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Tahsin000\\Snag\\SnagServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
