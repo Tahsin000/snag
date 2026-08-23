@@ -60,9 +60,19 @@ final class SnagServiceProvider extends ServiceProvider
             __DIR__.'/../config/snag.php' => $this->app->configPath('snag.php'),
         ], 'snag-config');
 
-        $this->publishesMigrations([
+        $migrations = [
             __DIR__.'/../database/migrations' => $this->app->databasePath('migrations'),
-        ], 'snag-migrations');
+        ];
+
+        // publishesMigrations() rewrites the published filename with a fresh
+        // timestamp, and only exists from Laravel 11. Older versions copy the
+        // file verbatim, which still migrates correctly: the stub name sorts
+        // first and the table has no foreign keys to order against.
+        if (method_exists($this, 'publishesMigrations')) {
+            $this->publishesMigrations($migrations, 'snag-migrations');
+        } else {
+            $this->publishes($migrations, 'snag-migrations');
+        }
 
         $this->publishes([
             __DIR__.'/../resources/views' => $this->app->resourcePath('views/vendor/snag'),

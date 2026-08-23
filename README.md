@@ -35,9 +35,14 @@ That is the entire integration.
 
 | Requirement | Version |
 |---|---|
-| PHP | 8.2+ (8.3+ when running Laravel 13) |
-| Laravel | 11.x, 12.x, 13.x |
+| PHP | 8.1+ (whatever your Laravel version already requires) |
+| Laravel | 9.x, 10.x, 11.x, 12.x, 13.x |
 | Database | Any Laravel-supported driver with JSON column support (MySQL 5.7+, MariaDB 10.2+, PostgreSQL, SQLite) |
+
+Installing Snag never forces you to upgrade Laravel, PHP or any other
+dependency. The package depends only on the individual `illuminate/*`
+components it actually uses, pins no Symfony version of its own, and requires
+no frontend toolchain.
 
 ---
 
@@ -407,17 +412,62 @@ composer test          # or: vendor/bin/phpunit
 
 The suite runs against a real Laravel application through [Orchestra Testbench](https://github.com/orchestral/testbench), with an in-memory SQLite database.
 
+To run a single older lane locally, pin its Testbench and PHPUnit — Testbench
+selects the Laravel branch, because `laravel/framework` replaces `illuminate/*`:
+
+```bash
+# Laravel 9 (needs PHP 8.1 or 8.2)
+composer update -W "orchestra/testbench:^7.0" "phpunit/phpunit:^9.6"
+vendor/bin/phpunit -c phpunit9.xml.dist
+
+# Laravel 10
+composer update -W "orchestra/testbench:^8.0" "phpunit/phpunit:^10.5"
+vendor/bin/phpunit
+```
+
+Test methods are named `test_*` **and** carry `#[Test]`. The name is what
+PHPUnit 9 (the Laravel 9 lane) matches on; the attribute is inert there and
+authoritative from PHPUnit 10 on. Keep both when adding tests, and do not use
+the `/** @test */` annotation — it was removed in PHPUnit 12.
+
 ---
 
 ## Version compatibility
 
-| Laravel | PHP | Testbench |
-|---|---|---|
-| 11.x | 8.2, 8.3, 8.4 | 9.x |
-| 12.x | 8.2, 8.3, 8.4 | 10.x |
-| 13.x | 8.3, 8.4 | 11.x |
+| Laravel | PHP | Testbench | PHPUnit | PHPUnit config |
+|---|---|---|---|---|
+| 9.x | 8.1, 8.2 | 7.x | 9.6 | `phpunit9.xml.dist` |
+| 10.x | 8.1, 8.2, 8.3 | 8.x | 10.5 | `phpunit.xml.dist` |
+| 11.x | 8.2, 8.3, 8.4 | 9.x | 10.5 | `phpunit.xml.dist` |
+| 12.x | 8.2, 8.3, 8.4 | 10.x | 11.x | `phpunit.xml.dist` |
+| 13.x | 8.3, 8.4 | 11.x | 12.x | `phpunit.xml.dist` |
 
-Compatibility is claimed only for combinations covered by CI.
+Compatibility is claimed only for combinations covered by CI. Every lane
+installs its own dependency set and runs both `--prefer-lowest` and
+`--prefer-stable`: a green Laravel 13 run proves nothing about Laravel 9, so
+each version is exercised independently.
+
+One codebase covers the whole range. There are no per-version classes; the only
+version-conditional line in the package is the migration publishing guard
+described below.
+
+### Notes for Laravel 9 and 10
+
+- **Publishing the migration.** `vendor:publish --tag=snag-migrations` copies
+  the migration verbatim on Laravel 9 and 10, keeping its
+  `0001_01_01_000000_create_feedback_table.php` filename. On Laravel 11+ the
+  framework rewrites the name with a current timestamp. Both migrate
+  correctly — the stub name sorts first and the table has no foreign keys to
+  order against — so this only affects how the published file is named.
+- **The default rate limiter.** The submission route uses `throttle:10,1`,
+  which needs a working cache store. Laravel 11+ skeletons default to the
+  `database` cache driver, so a fresh application that has not run its own
+  migrations has no `cache` table and the endpoint will fail. Run your app's
+  migrations, or point `snag.route.middleware` at a different limiter.
+- **Partial config publishing.** `mergeConfigFrom` is a shallow merge on every
+  Laravel version. If you publish `config/snag.php` and delete nested keys
+  such as `widget.*`, they are not back-filled from the package defaults.
+  Keep the published file complete.
 
 ---
 

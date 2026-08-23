@@ -1,0 +1,133 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Every Laravel lane installs its own dependency set. A green Laravel 13 run
+  # proves nothing about Laravel 9, which is the whole reason this matrix is
+  # explicit rather than "latest only".
+  #
+  # testbench pins the framework: laravel/framework replaces illuminate/*, so
+  # constraining orchestra/testbench is enough to select the Laravel branch.
+  test:
+    name: L${{ matrix.laravel }} · PHP ${{ matrix.php }} · ${{ matrix.dependencies }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        dependencies: [lowest, highest]
+        include:
+          # Laravel 9 — testbench 7 hard-requires PHPUnit 9, which does not
+          # understand the phpunit.xml.dist schema, hence phpunit9.xml.dist.
+          - laravel: 9
+            php: '8.1'
+            testbench: '^7.0'
+            phpunit: '^9.6'
+            config: phpunit9.xml.dist
+          - laravel: 9
+            php: '8.2'
+            testbench: '^7.0'
+            phpunit: '^9.6'
+            config: phpunit9.xml.dist
+
+          - laravel: 10
+            php: '8.1'
+            testbench: '^8.0'
+            phpunit: '^10.5'
+            config: phpunit.xml.dist
+          - laravel: 10
+            php: '8.2'
+            testbench: '^8.0'
+            phpunit: '^10.5'
+            config: phpunit.xml.dist
+          - laravel: 10
+            php: '8.3'
+            testbench: '^8.0'
+            phpunit: '^10.5'
+            config: phpunit.xml.dist
+
+          - laravel: 11
+            php: '8.2'
+            testbench: '^9.0'
+            phpunit: '^10.5'
+            config: phpunit.xml.dist
+          - laravel: 11
+            php: '8.3'
+            testbench: '^9.0'
+            phpunit: '^10.5'
+            config: phpunit.xml.dist
+          - laravel: 11
+            php: '8.4'
+            testbench: '^9.0'
+            phpunit: '^10.5'
+            config: phpunit.xml.dist
+
+          - laravel: 12
+            php: '8.2'
+            testbench: '^10.0'
+            phpunit: '^11.0'
+            config: phpunit.xml.dist
+          - laravel: 12
+            php: '8.3'
+            testbench: '^10.0'
+            phpunit: '^11.0'
+            config: phpunit.xml.dist
+          - laravel: 12
+            php: '8.4'
+            testbench: '^10.0'
+            phpunit: '^11.0'
+            config: phpunit.xml.dist
+
+          - laravel: 13
+            php: '8.3'
+            testbench: '^11.0'
+            phpunit: '^12.0'
+            config: phpunit.xml.dist
+          - laravel: 13
+            php: '8.4'
+            testbench: '^11.0'
+            phpunit: '^12.0'
+            config: phpunit.xml.dist
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP ${{ matrix.php }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, sqlite3, pdo_sqlite, fileinfo
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          composer update -W \
+            "orchestra/testbench:${{ matrix.testbench }}" \
+            "phpunit/phpunit:${{ matrix.phpunit }}" \
+            --prefer-dist --no-interaction --no-progress \
+            ${{ matrix.dependencies == 'lowest' && '--prefer-lowest --prefer-stable' || '' }}
+
+      - name: Run tests
+        run: vendor/bin/phpunit -c ${{ matrix.config }}
+
+  validate:
+    name: composer validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - run: composer validate --strict

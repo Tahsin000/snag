@@ -16,7 +16,7 @@ use Tahsin000\Snag\Tests\TestCase;
 final class SubmitFeedbackTest extends TestCase
 {
     #[Test]
-    public function a_guest_can_submit_feedback_and_is_redirected_back(): void
+    public function test_a_guest_can_submit_feedback_and_is_redirected_back(): void
     {
         $response = $this->from('/dashboard')->post($this->submitUrl(), $this->payload());
 
@@ -32,7 +32,7 @@ final class SubmitFeedbackTest extends TestCase
     }
 
     #[Test]
-    public function a_json_caller_receives_a_201_payload(): void
+    public function test_a_json_caller_receives_a_201_payload(): void
     {
         $response = $this->postJson($this->submitUrl(), $this->payload());
 
@@ -46,7 +46,7 @@ final class SubmitFeedbackTest extends TestCase
     }
 
     #[Test]
-    public function it_stores_the_allowlisted_page_context(): void
+    public function test_it_stores_the_allowlisted_page_context(): void
     {
         $this->withHeaders(['User-Agent' => 'PHPUnit Browser/1.0'])->post($this->submitUrl(), $this->payload([
             'page_url' => 'https://example.test/account/profile',
@@ -71,7 +71,7 @@ final class SubmitFeedbackTest extends TestCase
     }
 
     #[Test]
-    public function it_never_stores_anything_outside_the_allowlist(): void
+    public function test_it_never_stores_anything_outside_the_allowlist(): void
     {
         $this->post($this->submitUrl(), $this->payload([
             'password' => 'hunter2',
@@ -88,7 +88,7 @@ final class SubmitFeedbackTest extends TestCase
     }
 
     #[Test]
-    public function authenticated_actor_information_is_captured(): void
+    public function test_authenticated_actor_information_is_captured(): void
     {
         $this->createUsersTable();
 
@@ -108,7 +108,7 @@ final class SubmitFeedbackTest extends TestCase
     }
 
     #[Test]
-    public function a_custom_actor_resolver_replaces_the_default(): void
+    public function test_a_custom_actor_resolver_replaces_the_default(): void
     {
         config(['snag.actor_resolver' => CustomActorResolver::class]);
 
@@ -123,7 +123,7 @@ final class SubmitFeedbackTest extends TestCase
     }
 
     #[Test]
-    public function the_feedback_submitted_event_fires_once(): void
+    public function test_the_feedback_submitted_event_fires_once(): void
     {
         Event::fake([FeedbackSubmitted::class]);
 
@@ -133,7 +133,7 @@ final class SubmitFeedbackTest extends TestCase
     }
 
     #[Test]
-    public function submissions_are_rate_limited(): void
+    public function test_submissions_are_rate_limited(): void
     {
         for ($i = 0; $i < 10; $i++) {
             $this->postJson($this->submitUrl(), $this->payload())->assertCreated();

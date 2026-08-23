@@ -12,7 +12,7 @@ use Tahsin000\Snag\Tests\TestCase;
 final class ContextCollectorTest extends TestCase
 {
     #[Test]
-    public function it_collects_only_allowlisted_keys(): void
+    public function test_it_collects_only_allowlisted_keys(): void
     {
         $context = $this->collect([
             'page_url' => 'https://example.test/profile',
@@ -34,7 +34,7 @@ final class ContextCollectorTest extends TestCase
     }
 
     #[Test]
-    public function each_context_option_can_be_disabled(): void
+    public function test_each_context_option_can_be_disabled(): void
     {
         config([
             'snag.context.page_url' => false,
@@ -58,7 +58,7 @@ final class ContextCollectorTest extends TestCase
     }
 
     #[Test]
-    public function it_rejects_non_numeric_and_out_of_range_viewports(): void
+    public function test_it_rejects_non_numeric_and_out_of_range_viewports(): void
     {
         $context = $this->collect(['viewport_width' => 'DROP TABLE', 'viewport_height' => '-5']);
 
@@ -67,7 +67,7 @@ final class ContextCollectorTest extends TestCase
     }
 
     #[Test]
-    public function it_falls_back_to_the_referer_for_the_page_url(): void
+    public function test_it_falls_back_to_the_referer_for_the_page_url(): void
     {
         $request = Request::create('/_snag', 'POST');
         $request->headers->set('referer', 'https://example.test/dashboard');
@@ -78,7 +78,7 @@ final class ContextCollectorTest extends TestCase
     }
 
     #[Test]
-    public function it_truncates_an_overlong_page_title(): void
+    public function test_it_truncates_an_overlong_page_title(): void
     {
         $context = $this->collect(['page_title' => str_repeat('a', 400)]);
 

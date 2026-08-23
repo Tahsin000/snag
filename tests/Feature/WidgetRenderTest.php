@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace Tahsin000\Snag\Tests\Feature;
 
+use Illuminate\Support\Facades\Blade;
 use PHPUnit\Framework\Attributes\Test;
 use Tahsin000\Snag\Tests\TestCase;
 
 final class WidgetRenderTest extends TestCase
 {
     #[Test]
-    public function it_renders_the_launcher_the_modal_and_the_form(): void
+    public function test_it_renders_the_launcher_the_modal_and_the_form(): void
     {
         $html = $this->render();
 
@@ -24,13 +25,13 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function it_includes_a_csrf_field(): void
+    public function test_it_includes_a_csrf_field(): void
     {
         $this->assertStringContainsString('name="_token"', $this->render());
     }
 
     #[Test]
-    public function it_renders_every_configured_type_label(): void
+    public function test_it_renders_every_configured_type_label(): void
     {
         $html = $this->render();
 
@@ -41,7 +42,7 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function it_carries_the_accessibility_hooks(): void
+    public function test_it_carries_the_accessibility_hooks(): void
     {
         $html = $this->render();
 
@@ -56,13 +57,13 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function the_default_position_is_middle_right(): void
+    public function test_the_default_position_is_middle_right(): void
     {
         $this->assertStringContainsString('snag-root--mr', $this->rootClasses());
     }
 
     #[Test]
-    public function the_position_can_be_moved_to_the_other_edges(): void
+    public function test_the_position_can_be_moved_to_the_other_edges(): void
     {
         foreach ([
             'middle-left' => 'snag-root--ml',
@@ -79,7 +80,7 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function an_unknown_position_falls_back_to_middle_right(): void
+    public function test_an_unknown_position_falls_back_to_middle_right(): void
     {
         config(['snag.widget.position' => 'top-left; } body { display:none']);
 
@@ -90,7 +91,7 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function a_valid_accent_color_becomes_an_inline_custom_property(): void
+    public function test_a_valid_accent_color_becomes_an_inline_custom_property(): void
     {
         config(['snag.widget.color' => '#e11d48']);
 
@@ -98,7 +99,7 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function an_invalid_accent_color_is_discarded(): void
+    public function test_an_invalid_accent_color_is_discarded(): void
     {
         config(['snag.widget.color' => 'red; } body { display:none']);
 
@@ -109,7 +110,7 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function the_crop_tool_renders_when_screenshots_are_enabled(): void
+    public function test_the_crop_tool_renders_when_screenshots_are_enabled(): void
     {
         $html = $this->render();
 
@@ -122,7 +123,7 @@ final class WidgetRenderTest extends TestCase
      * also appears inside the script block's selectors.
      */
     #[Test]
-    public function the_crop_tool_disappears_when_screenshots_are_disabled(): void
+    public function test_the_crop_tool_disappears_when_screenshots_are_disabled(): void
     {
         config(['snag.widget.screenshot' => false]);
 
@@ -133,7 +134,7 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function the_crop_tool_disappears_when_attachments_are_disabled(): void
+    public function test_the_crop_tool_disappears_when_attachments_are_disabled(): void
     {
         config([
             'snag.widget.screenshot' => true,
@@ -149,7 +150,7 @@ final class WidgetRenderTest extends TestCase
      * package exists to avoid.
      */
     #[Test]
-    public function it_never_reaches_for_a_screen_sharing_api(): void
+    public function test_it_never_reaches_for_a_screen_sharing_api(): void
     {
         $html = $this->render();
 
@@ -167,7 +168,7 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function an_unknown_theme_falls_back_to_auto(): void
+    public function test_an_unknown_theme_falls_back_to_auto(): void
     {
         config(['snag.widget.theme' => 'neon']);
 
@@ -175,7 +176,7 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function configured_labels_are_escaped(): void
+    public function test_configured_labels_are_escaped(): void
     {
         config([
             'snag.widget.title' => '<script>alert(1)</script>',
@@ -190,7 +191,7 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function javascript_messages_are_json_encoded_safely(): void
+    public function test_javascript_messages_are_json_encoded_safely(): void
     {
         config(['snag.widget.success_message' => '</script><script>alert(1)</script>']);
 
@@ -200,7 +201,7 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function the_attachment_field_disappears_when_attachments_are_disabled(): void
+    public function test_the_attachment_field_disappears_when_attachments_are_disabled(): void
     {
         config(['snag.attachments.enabled' => false]);
 
@@ -208,9 +209,11 @@ final class WidgetRenderTest extends TestCase
     }
 
     #[Test]
-    public function including_the_widget_twice_on_one_page_emits_the_assets_once(): void
+    public function test_including_the_widget_twice_on_one_page_emits_the_assets_once(): void
     {
-        $html = (string) $this->blade(
+        // Blade::render() rather than Testbench's blade() helper, which the
+        // Laravel 9 lane's lowest testbench (7.0.0) does not ship.
+        $html = (string) Blade::render(
             "@include('snag::widget')\n@include('snag::widget')"
         );
 

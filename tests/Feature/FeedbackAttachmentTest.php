@@ -13,7 +13,7 @@ use Tahsin000\Snag\Tests\TestCase;
 final class FeedbackAttachmentTest extends TestCase
 {
     #[Test]
-    public function an_image_is_stored_under_a_generated_path(): void
+    public function test_an_image_is_stored_under_a_generated_path(): void
     {
         Storage::fake('local');
 
@@ -36,7 +36,7 @@ final class FeedbackAttachmentTest extends TestCase
     }
 
     #[Test]
-    public function the_storage_disk_and_directory_are_configurable(): void
+    public function test_the_storage_disk_and_directory_are_configurable(): void
     {
         Storage::fake('screenshots');
 
@@ -57,7 +57,7 @@ final class FeedbackAttachmentTest extends TestCase
     }
 
     #[Test]
-    public function a_disallowed_file_type_is_rejected(): void
+    public function test_a_disallowed_file_type_is_rejected(): void
     {
         Storage::fake('local');
 
@@ -69,7 +69,7 @@ final class FeedbackAttachmentTest extends TestCase
     }
 
     #[Test]
-    public function an_svg_is_rejected(): void
+    public function test_an_svg_is_rejected(): void
     {
         Storage::fake('local');
 
@@ -79,7 +79,7 @@ final class FeedbackAttachmentTest extends TestCase
     }
 
     #[Test]
-    public function an_oversized_file_is_rejected(): void
+    public function test_an_oversized_file_is_rejected(): void
     {
         Storage::fake('local');
 
@@ -91,7 +91,7 @@ final class FeedbackAttachmentTest extends TestCase
     }
 
     #[Test]
-    public function attachments_are_refused_outright_when_disabled(): void
+    public function test_attachments_are_refused_outright_when_disabled(): void
     {
         Storage::fake('local');
 
@@ -105,7 +105,7 @@ final class FeedbackAttachmentTest extends TestCase
     }
 
     #[Test]
-    public function feedback_without_an_attachment_still_works_when_attachments_are_disabled(): void
+    public function test_feedback_without_an_attachment_still_works_when_attachments_are_disabled(): void
     {
         config(['snag.attachments.enabled' => false]);
 
@@ -115,7 +115,7 @@ final class FeedbackAttachmentTest extends TestCase
     }
 
     #[Test]
-    public function the_attachment_is_optional(): void
+    public function test_the_attachment_is_optional(): void
     {
         $this->postJson($this->submitUrl(), $this->payload())->assertCreated();
 

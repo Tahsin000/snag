@@ -19,7 +19,7 @@ use Tahsin000\Snag\Tests\TestCase;
 final class SubmitFeedbackActionTest extends TestCase
 {
     #[Test]
-    public function it_persists_and_dispatches_exactly_one_event(): void
+    public function test_it_persists_and_dispatches_exactly_one_event(): void
     {
         Event::fake([FeedbackSubmitted::class]);
 
@@ -39,7 +39,7 @@ final class SubmitFeedbackActionTest extends TestCase
     }
 
     #[Test]
-    public function it_uses_whichever_actor_resolver_is_configured(): void
+    public function test_it_uses_whichever_actor_resolver_is_configured(): void
     {
         config(['snag.actor_resolver' => CustomActorResolver::class]);
 
@@ -56,7 +56,7 @@ final class SubmitFeedbackActionTest extends TestCase
     }
 
     #[Test]
-    public function a_null_actor_produces_guest_feedback(): void
+    public function test_a_null_actor_produces_guest_feedback(): void
     {
         $this->app->bind(ActorResolver::class, fn () => new class implements ActorResolver
         {

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    PHPUnit 9 configuration, used by the Laravel 9 and 10 test lanes.
+
+    orchestra/testbench ^7 (Laravel 9) hard-requires phpunit/phpunit ^9.5, and
+    PHPUnit 9 does not understand the `<source>` element or the `cacheDirectory`
+    attribute used in phpunit.xml.dist. The suites and environment are otherwise
+    identical, so both files stay in step.
+
+    Run with: vendor/bin/phpunit -c phpunit9.xml.dist
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheResultFile=".phpunit.cache/test-results"
+         failOnWarning="true"
+         failOnRisky="true"
+         beStrictAboutOutputDuringTests="true">
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+
+    <coverage>
+        <include>
+            <directory>src</directory>
+        </include>
+    </coverage>
+
+    <php>
+        <env name="APP_KEY" value="base64:AckfSECXIvnK5r28GVIWUAxmbBSjTsmF/0rZh1DHQNs="/>
+        <env name="DB_CONNECTION" value="testing"/>
+    </php>
+</phpunit>

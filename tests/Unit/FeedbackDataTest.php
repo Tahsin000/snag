@@ -13,7 +13,7 @@ use Tahsin000\Snag\Tests\TestCase;
 final class FeedbackDataTest extends TestCase
 {
     #[Test]
-    public function it_builds_from_an_array_and_defaults_the_status(): void
+    public function test_it_builds_from_an_array_and_defaults_the_status(): void
     {
         $data = FeedbackData::fromArray(['type' => 'bug', 'message' => 'Broken']);
 
@@ -24,7 +24,7 @@ final class FeedbackDataTest extends TestCase
     }
 
     #[Test]
-    public function it_nulls_optional_fields_when_no_context_was_collected(): void
+    public function test_it_nulls_optional_fields_when_no_context_was_collected(): void
     {
         $attributes = FeedbackData::fromArray(['type' => 'help', 'message' => 'Hi'])->toArray();
 
@@ -37,7 +37,7 @@ final class FeedbackDataTest extends TestCase
     }
 
     #[Test]
-    public function it_flattens_context_into_columns_and_a_json_blob(): void
+    public function test_it_flattens_context_into_columns_and_a_json_blob(): void
     {
         $data = FeedbackData::fromArray(
             ['type' => 'bug', 'message' => 'Broken'],

@@ -12,13 +12,13 @@ use Tahsin000\Snag\Tests\TestCase;
 final class DefaultActorResolverTest extends TestCase
 {
     #[Test]
-    public function it_returns_null_for_a_guest(): void
+    public function test_it_returns_null_for_a_guest(): void
     {
         $this->assertNull((new DefaultActorResolver)->resolve(Request::create('/')));
     }
 
     #[Test]
-    public function it_reads_identifier_name_and_email_when_available(): void
+    public function test_it_reads_identifier_name_and_email_when_available(): void
     {
         $user = new class
         {
@@ -44,7 +44,7 @@ final class DefaultActorResolverTest extends TestCase
     }
 
     #[Test]
-    public function it_tolerates_a_user_without_a_name_or_email(): void
+    public function test_it_tolerates_a_user_without_a_name_or_email(): void
     {
         $user = new class
         {
@@ -65,7 +65,7 @@ final class DefaultActorResolverTest extends TestCase
     }
 
     #[Test]
-    public function it_tolerates_a_user_without_any_identifier(): void
+    public function test_it_tolerates_a_user_without_any_identifier(): void
     {
         $user = new class {};
 

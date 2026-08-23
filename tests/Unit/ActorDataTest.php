@@ -12,7 +12,7 @@ use Tahsin000\Snag\Tests\TestCase;
 final class ActorDataTest extends TestCase
 {
     #[Test]
-    public function every_field_defaults_to_null(): void
+    public function test_every_field_defaults_to_null(): void
     {
         $actor = new ActorData;
 
@@ -25,7 +25,7 @@ final class ActorDataTest extends TestCase
     }
 
     #[Test]
-    public function it_maps_to_the_actor_columns(): void
+    public function test_it_maps_to_the_actor_columns(): void
     {
         $actor = new ActorData(type: 'participant', id: '7', name: 'Ada', email: 'ada@example.test');
 
@@ -40,7 +40,7 @@ final class ActorDataTest extends TestCase
     }
 
     #[Test]
-    public function it_is_readonly(): void
+    public function test_it_is_readonly(): void
     {
         $actor = new ActorData(type: 'user');
 

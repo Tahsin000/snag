@@ -13,7 +13,7 @@ use Tahsin000\Snag\Tests\TestCase;
 final class FeedbackConfigurationTest extends TestCase
 {
     #[Test]
-    public function the_config_tag_publishes_the_configuration_file(): void
+    public function test_the_config_tag_publishes_the_configuration_file(): void
     {
         $paths = ServiceProvider::pathsToPublish(
             SnagServiceProvider::class,
@@ -26,7 +26,7 @@ final class FeedbackConfigurationTest extends TestCase
     }
 
     #[Test]
-    public function the_migrations_tag_publishes_the_migration_directory(): void
+    public function test_the_migrations_tag_publishes_the_migration_directory(): void
     {
         $paths = ServiceProvider::pathsToPublish(
             SnagServiceProvider::class,
@@ -38,7 +38,7 @@ final class FeedbackConfigurationTest extends TestCase
     }
 
     #[Test]
-    public function the_views_tag_publishes_into_the_vendor_view_directory(): void
+    public function test_the_views_tag_publishes_into_the_vendor_view_directory(): void
     {
         $paths = ServiceProvider::pathsToPublish(
             SnagServiceProvider::class,
@@ -53,7 +53,7 @@ final class FeedbackConfigurationTest extends TestCase
     }
 
     #[Test]
-    public function the_endpoint_returns_404_when_the_package_is_disabled(): void
+    public function test_the_endpoint_returns_404_when_the_package_is_disabled(): void
     {
         config(['snag.enabled' => false]);
 
@@ -63,7 +63,7 @@ final class FeedbackConfigurationTest extends TestCase
     }
 
     #[Test]
-    public function the_widget_renders_nothing_when_the_package_is_disabled(): void
+    public function test_the_widget_renders_nothing_when_the_package_is_disabled(): void
     {
         config(['snag.enabled' => false]);
 
@@ -71,7 +71,7 @@ final class FeedbackConfigurationTest extends TestCase
     }
 
     #[Test]
-    public function custom_feedback_types_are_accepted_without_a_migration(): void
+    public function test_custom_feedback_types_are_accepted_without_a_migration(): void
     {
         config(['snag.types' => ['billing' => 'Billing problem']]);
 

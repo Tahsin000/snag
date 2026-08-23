@@ -10,17 +10,21 @@ use Tahsin000\Snag\Models\Feedback;
  * The validated, transport-agnostic representation of one feedback
  * submission. Nothing framework specific leaks past this point.
  */
-final readonly class FeedbackData
+final class FeedbackData
 {
     /**
+     * Properties are marked readonly individually rather than through a
+     * `readonly class` declaration, which is PHP 8.2+. The guarantee is the
+     * same and the package still installs on PHP 8.1 (Laravel 9/10).
+     *
      * @param  array<string, mixed>  $metadata
      */
     public function __construct(
-        public string $type,
-        public string $message,
-        public FeedbackContextData $context = new FeedbackContextData,
-        public string $status = Feedback::STATUS_NEW,
-        public array $metadata = [],
+        public readonly string $type,
+        public readonly string $message,
+        public readonly FeedbackContextData $context = new FeedbackContextData,
+        public readonly string $status = Feedback::STATUS_NEW,
+        public readonly array $metadata = [],
     ) {}
 
     /**

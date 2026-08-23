@@ -43,7 +43,9 @@
                         type="radio"
                         name="type"
                         value="{{ $snagTypeKey }}"
-                        @checked($snagChecked)
+                        {{-- Written out rather than using @checked, which only
+                             exists from Laravel 9.24. --}}
+                        @if($snagChecked) checked="checked" @endif
                     >
                     <span>{{ $snagTypeLabel }}</span>
                 </label>

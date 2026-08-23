@@ -16,7 +16,7 @@ use Tahsin000\Snag\Tests\TestCase;
 final class EloquentFeedbackRepositoryTest extends TestCase
 {
     #[Test]
-    public function the_contract_resolves_to_the_eloquent_implementation(): void
+    public function test_the_contract_resolves_to_the_eloquent_implementation(): void
     {
         $this->assertInstanceOf(
             EloquentFeedbackRepository::class,
@@ -25,7 +25,7 @@ final class EloquentFeedbackRepositoryTest extends TestCase
     }
 
     #[Test]
-    public function it_persists_every_column_and_casts_json_back_to_arrays(): void
+    public function test_it_persists_every_column_and_casts_json_back_to_arrays(): void
     {
         $feedback = $this->app->make(FeedbackRepository::class)->create(
             new FeedbackData(
@@ -68,7 +68,7 @@ final class EloquentFeedbackRepositoryTest extends TestCase
     }
 
     #[Test]
-    public function it_stores_guest_feedback_without_actor_columns(): void
+    public function test_it_stores_guest_feedback_without_actor_columns(): void
     {
         $feedback = $this->app->make(FeedbackRepository::class)->create(
             new FeedbackData(type: 'general', message: 'Nice work.'),
@@ -80,7 +80,7 @@ final class EloquentFeedbackRepositoryTest extends TestCase
     }
 
     #[Test]
-    public function it_truncates_values_that_would_overflow_varchar_columns(): void
+    public function test_it_truncates_values_that_would_overflow_varchar_columns(): void
     {
         $feedback = $this->app->make(FeedbackRepository::class)->create(
             new FeedbackData(
@@ -96,7 +96,7 @@ final class EloquentFeedbackRepositoryTest extends TestCase
     }
 
     #[Test]
-    public function it_honours_a_custom_table_name(): void
+    public function test_it_honours_a_custom_table_name(): void
     {
         config(['snag.table' => 'app_feedback']);
 

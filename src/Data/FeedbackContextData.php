@@ -11,15 +11,20 @@ namespace Tahsin000\Snag\Data;
  * captures form values, cookies, tokens, session contents or the request
  * payload.
  */
-final readonly class FeedbackContextData
+final class FeedbackContextData
 {
+    /**
+     * Properties are marked readonly individually rather than through a
+     * `readonly class` declaration, which is PHP 8.2+. The guarantee is the
+     * same and the package still installs on PHP 8.1 (Laravel 9/10).
+     */
     public function __construct(
-        public ?string $pageUrl = null,
-        public ?string $pageTitle = null,
-        public ?string $routeName = null,
-        public ?string $userAgent = null,
-        public ?int $viewportWidth = null,
-        public ?int $viewportHeight = null,
+        public readonly ?string $pageUrl = null,
+        public readonly ?string $pageTitle = null,
+        public readonly ?string $routeName = null,
+        public readonly ?string $userAgent = null,
+        public readonly ?int $viewportWidth = null,
+        public readonly ?int $viewportHeight = null,
     ) {}
 
     /**

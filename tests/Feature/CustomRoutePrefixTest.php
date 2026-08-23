@@ -23,7 +23,7 @@ final class CustomRoutePrefixTest extends TestCase
     }
 
     #[Test]
-    public function the_endpoint_moves_with_the_configured_prefix(): void
+    public function test_the_endpoint_moves_with_the_configured_prefix(): void
     {
         $this->assertSame('/support/feedback', route('snag.submit', absolute: false));
 
@@ -33,7 +33,7 @@ final class CustomRoutePrefixTest extends TestCase
     }
 
     #[Test]
-    public function the_default_prefix_no_longer_answers(): void
+    public function test_the_default_prefix_no_longer_answers(): void
     {
         $this->post('/_snag', $this->payload())->assertNotFound();
     }

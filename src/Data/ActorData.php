@@ -10,17 +10,21 @@ namespace Tahsin000\Snag\Data;
  * Every field is optional: guest feedback is a first class case, and the
  * package never assumes the host application exposes a name or an email.
  */
-final readonly class ActorData
+final class ActorData
 {
     /**
+     * Properties are marked readonly individually rather than through a
+     * `readonly class` declaration, which is PHP 8.2+. The guarantee is the
+     * same and the package still installs on PHP 8.1 (Laravel 9/10).
+     *
      * @param  array<string, mixed>  $metadata
      */
     public function __construct(
-        public ?string $type = null,
-        public ?string $id = null,
-        public ?string $name = null,
-        public ?string $email = null,
-        public array $metadata = [],
+        public readonly ?string $type = null,
+        public readonly ?string $id = null,
+        public readonly ?string $name = null,
+        public readonly ?string $email = null,
+        public readonly array $metadata = [],
     ) {}
 
     /**

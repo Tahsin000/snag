@@ -41,15 +41,16 @@ class Feedback extends Model
     }
 
     /**
-     * @return array<string, string>
+     * Declared as a property rather than through the `casts()` method, which
+     * only exists from Laravel 11. The property is honoured identically on
+     * Laravel 9 through 13.
+     *
+     * @var array<string, string>
      */
-    protected function casts(): array
-    {
-        return [
-            'context' => 'array',
-            'metadata' => 'array',
-        ];
-    }
+    protected $casts = [
+        'context' => 'array',
+        'metadata' => 'array',
+    ];
 
     public function hasAttachment(): bool
     {

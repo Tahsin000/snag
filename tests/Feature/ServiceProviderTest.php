@@ -18,7 +18,7 @@ use Tahsin000\Snag\Tests\TestCase;
 final class ServiceProviderTest extends TestCase
 {
     #[Test]
-    public function the_provider_is_registered(): void
+    public function test_the_provider_is_registered(): void
     {
         $this->assertArrayHasKey(
             SnagServiceProvider::class,
@@ -27,7 +27,7 @@ final class ServiceProviderTest extends TestCase
     }
 
     #[Test]
-    public function the_default_configuration_works_without_publishing(): void
+    public function test_the_default_configuration_works_without_publishing(): void
     {
         $this->assertTrue(config('snag.enabled'));
         $this->assertSame('feedback', config('snag.table'));
@@ -40,7 +40,7 @@ final class ServiceProviderTest extends TestCase
     }
 
     #[Test]
-    public function the_contracts_resolve_to_their_default_implementations(): void
+    public function test_the_contracts_resolve_to_their_default_implementations(): void
     {
         $this->assertInstanceOf(DefaultActorResolver::class, $this->app->make(ActorResolver::class));
         $this->assertInstanceOf(NullSuggestionProvider::class, $this->app->make(SuggestionProvider::class));
@@ -48,7 +48,7 @@ final class ServiceProviderTest extends TestCase
     }
 
     #[Test]
-    public function the_null_suggestion_provider_returns_nothing(): void
+    public function test_the_null_suggestion_provider_returns_nothing(): void
     {
         $this->assertSame([], $this->app->make(SuggestionProvider::class)->suggest(
             new \Tahsin000\Snag\Data\FeedbackData(type: 'bug', message: 'x'),
@@ -56,7 +56,7 @@ final class ServiceProviderTest extends TestCase
     }
 
     #[Test]
-    public function the_package_views_are_registered(): void
+    public function test_the_package_views_are_registered(): void
     {
         $this->assertTrue(View::exists('snag::widget'));
         $this->assertTrue(View::exists('snag::partials.styles'));
@@ -66,7 +66,7 @@ final class ServiceProviderTest extends TestCase
     }
 
     #[Test]
-    public function the_submission_route_is_registered_with_the_configured_prefix_and_middleware(): void
+    public function test_the_submission_route_is_registered_with_the_configured_prefix_and_middleware(): void
     {
         $route = Route::getRoutes()->getByName('snag.submit');
 
@@ -78,7 +78,7 @@ final class ServiceProviderTest extends TestCase
     }
 
     #[Test]
-    public function the_publish_groups_are_declared(): void
+    public function test_the_publish_groups_are_declared(): void
     {
         $groups = SnagServiceProvider::$publishGroups;
 
