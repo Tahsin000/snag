@@ -19,6 +19,9 @@
     var SCREENSHOT_LIBRARY_URL = @json($snag->screenshotEnabled() ? $snag->screenshotLibraryUrl() : null);
     var MAX_ATTACHMENT_BYTES = @json($snag->maxAttachmentBytes());
 
+    /* How long the success state stays on screen before the panel dismisses. */
+    var SUCCESS_DISMISS_DELAY = 1600;
+
     var root = document.querySelector('[data-snag-root]');
     if (!root) {
         return;
@@ -247,13 +250,37 @@
         errorBox.classList.add('snag-is-visible');
     }
 
+    var successTimer = null;
+
+    function clearSuccessTimer() {
+        if (successTimer !== null) {
+            window.clearTimeout(successTimer);
+            successTimer = null;
+        }
+    }
+
     function showSuccess() {
         successBox.textContent = MESSAGES.success;
         successBox.classList.add('snag-is-visible');
         form.hidden = true;
+
+        // Let the confirmation read, then dismiss the panel (side drawer on
+        // desktop, bottom sheet on mobile: same element) and clear the form so
+        // the next open starts blank.
+        clearSuccessTimer();
+        successTimer = window.setTimeout(function () {
+            successTimer = null;
+
+            if (isOpen()) {
+                close();
+            }
+
+            resetForm();
+        }, SUCCESS_DISMISS_DELAY);
     }
 
     function resetForm() {
+        clearSuccessTimer();
         form.reset();
         form.hidden = false;
         successBox.classList.remove('snag-is-visible');
@@ -671,11 +698,6 @@
 
             return response.json().then(function () {
                 showSuccess();
-                window.setTimeout(function () {
-                    if (!isOpen()) {
-                        resetForm();
-                    }
-                }, 400);
             });
         }).catch(function () {
             showFormError(MESSAGES.error);
