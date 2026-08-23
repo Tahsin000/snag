@@ -98,7 +98,7 @@ jobs:
             config: phpunit.xml.dist
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Set up PHP ${{ matrix.php }}
         uses: shivammathur/setup-php@v2
@@ -107,12 +107,18 @@ jobs:
           extensions: mbstring, sqlite3, pdo_sqlite, fileinfo
           coverage: none
 
+      # composer.lock is not committed, and a partial update
+      # (`composer update vendor/pkg:constraint`) requires one. Rewrite the
+      # constraints into composer.json first, then run a full update.
+      - name: Select the Laravel lane
+        run: |
+          composer require --dev --no-update --no-interaction \
+            "orchestra/testbench:${{ matrix.testbench }}" \
+            "phpunit/phpunit:${{ matrix.phpunit }}"
+
       - name: Install dependencies
         run: |
-          composer update -W \
-            "orchestra/testbench:${{ matrix.testbench }}" \
-            "phpunit/phpunit:${{ matrix.phpunit }}" \
-            --prefer-dist --no-interaction --no-progress \
+          composer update --prefer-dist --no-interaction --no-progress \
             ${{ matrix.dependencies == 'lowest' && '--prefer-lowest --prefer-stable' || '' }}
 
       - name: Run tests
@@ -123,7 +129,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: shivammathur/setup-php@v2
         with:
